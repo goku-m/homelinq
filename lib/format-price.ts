@@ -1,3 +1,9 @@
+import type { Listing } from "@/types/listing";
+
+export function formatListingPricePeriod(listing: Pick<Listing, "listingType" | "priceRange">) {
+  return listing.listingType === "Sale" ? "for sale" : listing.priceRange.toLowerCase();
+}
+
 /** Add thousands separators to numeric amounts while preserving currency and text. */
 export function formatPriceDisplay(value: string) {
   return value.replace(/\d[\d,]*(?:\.\d+)?/g, (amount) => {

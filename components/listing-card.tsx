@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getListingCardImageUrl } from "@/lib/listing-image-url";
-import { formatListingPrice } from "@/lib/format-price";
+import { formatListingPrice, formatListingPricePeriod } from "@/lib/format-price";
 import { Listing } from "@/types/listing";
 
 function BedIcon() {
@@ -99,12 +99,7 @@ function uniqueImageCount(listing: Listing) {
 
 export function ListingCard({ listing, usdToGhsRate }: { listing: Listing; usdToGhsRate: number }) {
 
-  const priceLabel =
-    listing.priceType === "Rent"
-      ? "per month"
-      : listing.priceType === "Sale"
-        ? "for sale"
-        : "for lease";
+  const priceLabel = formatListingPricePeriod(listing);
   const imageCount = uniqueImageCount(listing);
 
 

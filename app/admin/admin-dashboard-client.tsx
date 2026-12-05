@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { BrandLogo } from "@/components/brand-logo";
-import { formatPriceDisplay } from "@/lib/format-price";
+import { formatListingPricePeriod, formatPriceDisplay } from "@/lib/format-price";
 import type {
   AdminAnalyticsData,
   AdminDashboardData,
@@ -608,12 +608,7 @@ function PropertyGridCard({
   listing: Listing;
   onDelete: (listing: Listing) => void;
 }) {
-  const priceLabel =
-    listing.priceType === "Rent"
-      ? "per month"
-      : listing.priceType === "Sale"
-        ? "for sale"
-        : "for lease";
+  const priceLabel = formatListingPricePeriod(listing);
 
   return (
     <article className="group h-full overflow-hidden rounded-2xl bg-white shadow-[0_22px_45px_rgba(21,33,52,0.14)] ring-1 ring-slate-200/70 transition duration-300 hover:-translate-y-1 hover:shadow-[0_28px_56px_rgba(21,33,52,0.18)] focus-within:-translate-y-1 focus-within:shadow-[0_28px_56px_rgba(21,33,52,0.18)]">
@@ -691,12 +686,7 @@ function PropertyListRow({
   listing: Listing;
   onDelete: (listing: Listing) => void;
 }) {
-  const priceLabel =
-    listing.priceType === "Rent"
-      ? "per month"
-      : listing.priceType === "Sale"
-        ? "for sale"
-        : "for lease";
+  const priceLabel = formatListingPricePeriod(listing);
 
   return (
     <article className="grid gap-5 overflow-hidden rounded-2xl bg-white p-4 shadow-[0_22px_45px_rgba(21,33,52,0.14)] ring-1 ring-slate-200/70 transition duration-300 hover:-translate-y-1 hover:shadow-[0_28px_56px_rgba(21,33,52,0.18)] md:grid-cols-[220px_1fr_auto] md:items-center">
